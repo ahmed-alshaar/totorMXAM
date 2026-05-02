@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tutorials</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        window.FontAwesomeConfig = {
+            autoReplaceSvg: 'nest',
+        };
+    </script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #1a1b23;
+            color: #ffffff;
+        }
+        ::-webkit-scrollbar { display: none; }
+        
+        .bg-brand-gradient {
+            background: linear-gradient(135deg, #8B5CF6 0%, #3B82F6 100%);
+        }
+        .text-brand {
+            color: #8B5CF6;
+        }
+        
+        .dropdown-menu {
+            display: none;
+        }
+        .dropdown-menu.active {
+            display: block;
+        }
+    </style>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        dark: {
+                            DEFAULT: '#1a1b23',
+                            surface: '#252631',
+                            elevated: '#2d2e3b',
+                            border: '#3a3b4a'
+                        },
+                        brand: {
+                            purple: '#8B5CF6',
+                            blue: '#3B82F6',
+                            green: '#10B981'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-dark min-h-screen pb-24">
+
+    <header id="header" class="fixed top-0 left-0 right-0 bg-dark/95 backdrop-blur-md border-b border-dark-border z-50">
+        <div class="px-4 py-4 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+                <div class="w-8 h-8 rounded-lg bg-brand-gradient flex items-center justify-center">
+                    <i class="fa-solid fa-cube text-white text-sm"></i>
+                </div>
+                <h1 class="text-xl font-semibold text-white">Tutorials</h1>
+            </div>
+            <button class="w-10 h-10 flex items-center justify-center rounded-full bg-dark-surface hover:bg-dark-elevated transition-colors">
+                <i class="fa-regular fa-bookmark text-lg text-gray-300"></i>
+            </button>
+        </div>
+    </header>
+
+    <main id="main-content" class="pt-[76px] px-4">
+        
+        <section id="filter-section" class="py-4 space-y-3">
+            <div class="relative z-30">
+                <button id="software-dropdown-btn" class="w-full bg-dark-surface border border-dark-border rounded-xl px-4 py-3.5 flex items-center justify-between text-left hover:border-brand-purple/50 transition-colors">
+                    <div class="flex items-center gap-3">
+                        <div class="w-9 h-9 rounded-lg bg-dark-elevated flex items-center justify-center">
+                            <i class="fa-solid fa-layer-group text-brand-purple"></i>
+                        </div>
+                        <div>
+                            <div class="text-[10px] text-gray-500 font-medium uppercase tracking-wider">Software</div>
+                            <div class="text-sm font-semibold text-white mt-0.5" id="selected-software">All Products</div>
+                        </div>
+                    </div>
+                    <i class="fa-solid fa-chevron-down text-gray-400 transition-transform" id="dropdown-icon"></i>
+                </button>
+                
+                <div id="software-dropdown-menu" class="dropdown-menu absolute top-full left-0 right-0 mt-2 bg-dark-surface border border-dark-border rounded-xl overflow-hidden shadow-2xl z-40">
+                    <div class="py-2">
+                        <button class="w-full px-4 py-3 text-left hover:bg-dark-elevated transition-colors flex items-center gap-3 software-option" data-software="All Products">
+                            <div class="w-8 h-8 rounded-lg bg-dark-elevated flex items-center justify-center">
+                                <i class="fa-solid fa-layer-group text-brand-purple text-sm"></i>
+                            </div>
+                            <span class="text-sm font-medium text-white">All Products</span>
+                        </button>
+                        <button class="w-full px-4 py-3 text-left hover:bg-dark-elevated transition-colors flex items-center gap-3 software-option" data-software="VFX Suite Pro">
+                            <div class="w-8 h-8 rounded-lg bg-dark-elevated flex items-center justify-center">
+                                <i class="fa-solid fa-cube text-brand-blue text-sm"></i>
+                            </div>
+                            <span class="text-sm font-medium text-white">VFX Suite Pro</span>
+                        </button>
+                        <button class="w-full px-4 py-3 text-left hover:bg-dark-elevated transition-colors flex items-center gap-3 software-option" data-software="Motion Graphics">
+                            <div class="w-8 h-8 rounded-lg bg-dark-elevated flex items-center justify-center">
+                                <i class="fa-solid fa-wand-magic-sparkles text-purple-400 text-sm"></i>
+                            </div>
+                            <span class="text-sm font-medium text-white">Motion Graphics</span>
+                        </button>
+                        <button class="w-full px-4 py-3 text-left hover:bg-dark-elevated transition-colors flex items-center gap-3 software-option" data-software="Color Suite">
+                            <div class="w-8 h-8 rounded-lg bg-dark-elevated flex items-center justify-center">
+                                <i class="fa-solid fa-palette text-orange-400 text-sm"></i>
+                            </div>
+                            <span class="text-sm font-medium text-white">Color Suite</span>
+                        </button>
+                        <button class="w-full px-4 py-3 text-left hover:bg-dark-elevated transition-colors flex items-center gap-3 software-option" data-software="Audio Tools">
+                            <div class="w-8 h-8 rounded-lg bg-dark-elevated flex items-center justify-center">
+                                <i class="fa-solid fa-volume-high text-brand-green text-sm"></i>
+                            </div>
+                            <span class="text-sm font-medium text-white">Audio Tools</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="relative">
+                <input type="text" placeholder="Search tutorials..." class="w-full bg-dark-surface border border-dark-border rounded-xl px-4 py-3.5 pl-11 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-brand-purple/50 transition-colors">
+                <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-gray-500"></i>
+            </div>
+
+            <div id="level-filter" class="flex items-center gap-2 overflow-x-auto pb-1">
+                <button class="filter-level-btn active px-3 py-2 rounded-lg bg-brand-purple text-white text-xs font-semibold whitespace-nowrap transition-colors" data-level="all">
+                    All Levels
+                </button>
+                <button class="filter-level-btn px-3 py-2 rounded-lg bg-dark-surface border border-dark-border text-brand-blue text-xs font-semibold whitespace-nowrap hover:bg-dark-elevated transition-colors" data-level="beginner">
+                    Beginner
+                </button>
+                <button class="filter-level-btn px-3 py-2 rounded-lg bg-dark-surface border border-dark-border text-yellow-400 text-xs font-semibold whitespace-nowrap hover:bg-dark-elevated transition-colors" data-level="intermediate">
+                    Intermediate
+                </button>
+                <button class="filter-level-btn px-3 py-2 rounded-lg bg-dark-surface border border-dark-border text-orange-400 text-xs font-semibold whitespace-nowrap hover:bg-dark-elevated transition-colors" data-level="advanced">
+                    Advanced
+                </button>
+            </div>
+
+            <div class="relative z-20">
+                <button id="sort-dropdown-btn" class="w-full bg-dark-surface border border-dark-border rounded-xl px-4 py-3 flex items-center justify-between text-left hover:border-brand-purple/50 transition-colors">
+                    <div class="flex items-center gap-3">
+                        <i class="fa-solid fa-arrow-down-wide-short text-brand-purple"></i>
+                        <div>
+                            <div class="text-[10px] text-gray-500 font-medium uppercase tracking-wider">Sort By</div>
+                            <div class="text-sm font-semibold text-white mt-0.5" id="selected-sort">Newest First</div>
+                        </div>
+                    </div>
+                    <i class="fa-solid fa-chevron-down text-gray-400 transition-transform" id="sort-icon"></i>
+                </button>
+                
+                <div id="sort-dropdown-menu" class="dropdown-menu absolute top-full left-0 right-0 mt-2 bg-dark-surface border border-dark-border rounded-xl overflow-hidden shadow-2xl z-30">
+                    <div class="py-2">
+                        <button class="w-full px-4 py-3 text-left hover:bg-dark-elevated transition-colors sort-option" data-sort="newest">
+                            <div class="flex items-center gap-3">
+                                <i class="fa-solid fa-clock text-brand-purple w-5"></i>
+                                <span class="text-sm font-medium text-white">Newest First</span>
+                            </div>
+                        </button>
+                        <button class="w-full px-4 py-3 text-left hover:bg-dark-elevated transition-colors sort-option" data-sort="oldest">
+                            <div class="flex items-center gap-3">
+                                <i class="fa-solid fa-clock-rotate-left text-brand-purple w-5"></i>
+                                <span class="text-sm font-medium text-white">Oldest First</span>
+                            </div>
+                        </button>
+                        <button class="w-full px-4 py-3 text-left hover:bg-dark-elevated transition-colors sort-option" data-sort="longest">
+                            <div class="flex items-center gap-3">
+                                <i class="fa-solid fa-arrow-up-long text-brand-purple w-5"></i>
+                                <span class="text-sm font-medium text-white">Longest Duration</span>
+                            </div>
+                        </button>
+                        <button class="w-full px-4 py-3 text-left hover:bg-dark-elevated transition-colors sort-option" data-sort="shortest">
+                            <div class="flex items-center gap-3">
+                                <i class="fa-solid fa-arrow-down-short-wide text-brand-purple w-5"></i>
+                                <span class="text-sm font-medium text-white">Shortest Duration</span>
+                            </div>
+                        </button>
+                        <button class="w-full px-4 py-3 text-left hover:bg-dark-elevated transition-colors sort-option" data-sort="level">
+                            <div class="flex items-center gap-3">
+                                <i class="fa-solid fa-signal text-brand-purple w-5"></i>
+                                <span class="text-sm font-medium text-white">By Level</span>
+                            </div>
+                        </button>
+                        <button class="w-full px-4 py-3 text-left hover:bg-dark-elevated transition-colors sort-option" data-sort="popular">
+                            <div class="flex items-center gap-3">
+                                <i class="fa-solid fa-fire text-brand-purple w-5"></i>
+                                <span class="text-sm font-medium text-white">Most Popular</span>
+                            </div>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="featured-tutorial" class="mb-6">
+            <div class="flex items-center justify-between mb-3">
+                <h2 class="text-sm font-semibold text-white uppercase tracking-wider">Featured</h2>
+                <span class="text-xs text-brand-purple font-medium">New</span>
+            </div>
+            <article class="bg-dark-surface border border-dark-border rounded-2xl overflow-hidden">
+                <div class="h-48 relative overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?q=80&w=2000&auto=format&fit=crop" alt="Getting Started Tutorial" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-dark-surface via-transparent to-transparent"></div>
+                    <div class="absolute inset-0 flex items-center justify-center">
+                        <div class="w-14 h-14 bg-white/20 backdrop-blur-md rounded-full flex items-center justify-center border-2 border-white/40 shadow-lg">
+                            <i class="fa-solid fa-play text-white text-lg ml-1"></i>
+                        </div>
+                    </div>
+                    <div class="absolute top-3 right-3 bg-black/70 backdrop-blur-sm px-2.5 py-1 rounded-full text-xs text-white font-semibold">
+                        24:15
+                    </div>
+                    <div class="absolute top-3 left-3 bg-brand-purple/90 backdrop-blur-sm px-2.5 py-1 rounded-full text-xs text-white font-semibold">
+                        <i class="fa-solid fa-star mr-1"></i>Featured
+                    </div>
+                </div>
+                <div class="p-4">
+                    <div class="flex items-center gap-2 mb-2">
+                        <span class="px-2 py-1 bg-brand-blue/20 border border-brand-blue/30 rounded text-[10px] font-semibold text-brand-blue uppercase tracking-wider">Beginner</span>
+                        <span class="text-xs text-gray-500">VFX Suite Pro</span>
+                    </div>
+                    <h3 class="text-base font-bold text-white mb-2">Complete Getting Started Guide</h3>
+                    <p class="text-sm text-gray-400 mb-4 line-clamp-2">Master the fundamentals of VFX Suite Pro with this comprehensive tutorial covering all essential tools and workflows.</p>
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center gap-4 text-xs text-gray-500">
+                            <span><i class="fa-regular fa-eye mr-1.5"></i>45.2K views</span>
+                            <span><i class="fa-regular fa-clock mr-1.5"></i>2 days ago</span>
+                        </div>
+                        <button class="w-9 h-9 rounded-full bg-dark-elevated hover:bg-brand-purple/20 hover:text-brand-purple transition-colors flex items-center justify-center">
+                            <i class="fa-regular fa-bookmark text-sm"></i>
+                        </button>
+                    </div>
+                </div>
+            </article>
+        </section>
+
+        <section id="tutorials-grid" class="space-y-4">
+            <div class="flex items-center justify-between mb-1">
+                <h2 class="text-sm font-semibold text-white uppercase tracking-wider">All Tutorials</h2>
+                <span class="text-xs text-gray-500">128 videos</span>
+            </div>
+
+            <article class="tutorial-card bg-dark-surface border border-dark-border rounded-2xl overflow-hidden">
+                <div class="h-44 relative overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?q=80&w=2000&auto=format&fit=crop" alt="Advanced Compositing" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-dark-surface/80 via-transparent to-transparent"></div>
+                    <div class="absolute inset-0 flex items-center justify-center">
+                        <div class="w-12 h-12 bg-white/20 backdrop-blur-md rounded-full flex items-center justify-center border-2 border-white/40">
+                            <i class="fa-solid fa-play text-white ml-0.5"></i>
+                        </div>
+                    </div>
+                    <div class="absolute bottom-3 right-3 bg-black/70 backdrop-blur-sm px-2 py-0.5 rounded text-xs text-white font-medium">
+                        18:42
+                    </div>
+                </div>
+                <div class="p-4">
+                    <div class="flex items-center gap-2 mb-2">
+                        <span class="px-2 py-1 bg-orange-500/20 border border-orange-500/30 rounded text-[10px] font-semibold text-orange-400 uppercase tracking-wider">Advanced</span>
+                        <span class="text-xs text-gray-500">VFX Suite Pro</span>
+                    </div>
+                    <h3 class="text-base font-bold text-white mb-2">Advanced Compositing Techniques</h3>
+                    <p class="text-sm text-gray-400 mb-3">Learn professional compositing workflows used in Hollywood productions.</p>
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center gap-3 text-xs text-gray-500">
+                            <span><i class="fa-regular fa-eye mr-1"></i>28.1K</span>
+                            <span><i class="fa-regular fa-clock mr-1"></i>5 days ago</span>
+                        </div>
+                        <button class="w-8 h-8 rounded-full bg-dark-elevated hover:bg-brand-purple/20 hover:text-brand-purple transition-colors flex items-center justify-center">
+                            <i class="fa-regular fa-bookmark text-sm"></i>
+                        </button>
+                    </div>
+                </div>
+            </article>
+
+            <article class="tutorial-card bg-dark-surface border border-dark-border rounded-2xl overflow-hidden">
+                <div class="h-44 relative overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?q=80&w=2000&auto=format&fit=crop" alt="Color Grading Masterclass" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-dark-surface/80 via-transparent to-transparent"></div>
+                    <div class="absolute inset-0 flex items-center justify-center">
+                        <div class="w-12 h-12 bg-white/20 backdrop-blur-md rounded-full flex items-center justify-center border-2 border-white/40">
+                            <i class="fa-solid fa-play text-white ml-0.5"></i>
+                        </div>
+                    </div>
+                    <div class="absolute bottom-3 right-3 bg-black/70 backdrop-blur-sm px-2 py-0.5 rounded text-xs text-white font-medium">
+                        32:18
+                    </div>
+                </div>
+                <div class="p-4">
+                    <div class="flex items-center gap-2 mb-2">
+                        <span class="px-2 py-1 bg-yellow-500/20 border border-yellow-500/30 rounded text-[10px] font-semibold text-yellow-400 uppercase tracking-wider">Intermediate</span>
+                        <span class="text-xs text-gray-500">Color Suite</span>
+                    </div>
+                    <h3 class="text-base font-bold text-white mb-2">Color Grading Masterclass</h3>
+                    <p class="text-sm text-gray-400 mb-3">Create cinematic looks with advanced color grading techniques.</p>
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center gap-3 text-xs text-gray-500">
+                            <span><i class="fa-regular fa-eye mr-1"></i>52.7K</span>
+                            <span><i class="fa-regular fa-clock mr-1"></i>1 week ago</span>
+                        </div>
+                        <button class="w-8 h-8 rounded-full bg-dark-elevated hover:bg-brand-purple/20 hover:text-brand-purple transition-colors flex items-center justify-center">
+                            <i class="fa-regular fa-bookmark text-sm"></i>
+                        </button>
+                    </div>
+                </div>
+            </article>
+
+            <article class="tutorial-card bg-dark-surface border border-dark-border rounded-2xl overflow-hidden">
+                <div class="h-44 relative overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?q=80&w=2000&auto=format&fit=crop" alt="Motion Graphics Basics" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-dark-surface/80 via-transparent to-transparent"></div>
+                    <div class="absolute inset-0 flex items-center justify-center">
+                        <div class="w-12 h-12 bg-white/20 backdrop-blur-md rounded-full flex items-center justify-center border-2 border-white/40">
+                            <i class="fa-solid fa-play text-white ml-0.5"></i>
+                        </div>
+                    </div>
+                    <div class="absolute bottom-3 right-3 bg-black/70 backdrop-blur-sm px-2 py-0.5 rounded text-xs text-white font-medium">
+                        15:29
+                    </div>
+                </div>
+                <div class="p-4">
+                    <div class="flex items-center gap-2 mb-2">
+                        <span class="px-2 py-1 bg-brand-blue/20 border border-brand-blue/30 rounded text-[10px] font-semibold text-brand-blue uppercase tracking-wider">Beginner</span>
+                        <span class="text-xs text-gray-500">Motion Graphics</span>
+                    </div>
+                    <h3 class="text-base font-bold text-white mb-2">Motion Graphics Essentials</h3>
+                    <p class="text-sm text-gray-400 mb-3">Start creating stunning motion graphics from scratch.</p>
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center gap-3 text-xs text-gray-500">
+                            <span><i class="fa-regular fa-eye mr-1"></i>67.3K</span>
+                            <span><i class="fa-regular fa-clock mr-1"></i>3 days ago</span>
+                        </div>
+                        <button class="w-8 h-8 rounded-full bg-dark-elevated hover:bg-brand-purple/20 hover:text-brand-purple transition-colors flex items-center justify-center">
+                            <i class="fa-regular fa-bookmark text-sm"></i>
+                        </button>
+                    </div>
+                </div>
+            </article>
+
+            <article class="tutorial-card bg-dark-surface border border-dark-border rounded-2xl overflow-hidden">
+                <div class="h-44 relative overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?q=80&w=2000&auto=format&fit=crop" alt="3D Integration" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-dark-surface/80 via-transparent to-transparent"></div>
+                    <div class="absolute inset-0 flex items-center justify-center">
+                        <div class="w-12 h-12 bg-white/20 backdrop-blur-md rounded-full flex items-center justify-center border-2 border-white/40">
+                            <i class="fa-solid fa-play text-white ml-0.5"></i>
+                        </div>
+                    </div>
+                    <div class="absolute bottom-3 right-3 bg-black/70 backdrop-blur-sm px-2 py-0.5 rounded text-xs text-white font-medium">
+                        27:54
+                    </div>
+                </div>
+                <div class="p-4">
+                    <div class="flex items-center gap-2 mb-2">
+                        <span class="px-2 py-1 bg-orange-500/20 border border-orange-500/30 rounded text-[10px] font-semibold text-orange-400 uppercase tracking-wider">Advanced</span>
+                        <span class="text-xs text-gray-500">VFX Suite Pro</span>
+                    </div>
+                    <h3 class="text-base font-bold text-white mb-2">3D Integration Workflow</h3>
+                    <p class="text-sm text-gray-400 mb-3">Seamlessly integrate 3D elements into your footage.</p>
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center gap-3 text-xs text-gray-500">
+                            <span><i class="fa-regular fa-eye mr-1"></i>34.9K</span>
+                            <span><i class="fa-regular fa-clock mr-1"></i>4 days ago</span>
+                        </div>
+                        <button class="w-8 h-8 rounded-full bg-dark-elevated hover:bg-brand-purple/20 hover:text-brand-purple transition-colors flex items-center justify-center">
+                            <i class="fa-regular fa-bookmark text-sm"></i>
+                        </button>
+                    </div>
+                </div>
+            </article>
+
+            <article class="tutorial-card bg-dark-surface border border-dark-border rounded-2xl overflow-hidden">
+                <div class="h-44 relative overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1611162616475-46b635cb6868?q=80&w=2000&auto=format&fit=crop" alt="Audio Sync" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-dark-surface/80 via-transparent to-transparent"></div>
+                    <div class="absolute inset-0 flex items-center justify-center">
+                        <div class="w-12 h-12 bg-white/20 backdrop-blur-md rounded-full flex items-center justify-center border-2 border-white/40">
+                            <i class="fa-solid fa-play text-white ml-0.5"></i>
+                        </div>
+                    </div>
+                    <div class="absolute bottom-3 right-3 bg-black/70 backdrop-blur-sm px-2 py-0.5 rounded text-xs text-white font-medium">
+                        12:37
+                    </div>
+                </div>
+                <div class="p-4">
+                    <div class="flex items-center gap-2 mb-2">
+                        <span class="px-2 py-1 bg-yellow-500/20 border border-yellow-500/30 rounded text-[10px] font-semibold text-yellow-400 uppercase tracking-wider">Intermediate</span>
+                        <span class="text-xs text-gray-500">Audio Tools</span>
+                    </div>
+                    <h3 class="text-base font-bold text-white mb-2">Audio Synchronization Tips</h3>
+                    <p class="text-sm text-gray-400 mb-3">Perfect your audio-visual sync with pro techniques.</p>
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center gap-3 text-xs text-gray-500">
+                            <span><i class="fa-regular fa-eye mr-1"></i>19.4K</span>
+                            <span><i class="fa-regular fa-clock mr-1"></i>6 days ago</span>
+                        </div>
+                        <button class="w-8 h-8 rounded-full bg-dark-elevated hover:bg-brand-purple/20 hover:text-brand-purple transition-colors flex items-center justify-center">
+                            <i class="fa-regular fa-bookmark text-sm"></i>
+                        </button>
+                    </div>
+                </div>
+            </article>
+
+            <article class="tutorial-card bg-dark-surface border border-dark-border rounded-2xl overflow-hidden">
+                <div class="h-44 relative overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1626814026160-2237a95fc5a0?q=80&w=2000&auto=format&fit=crop" alt="Particle Systems" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-dark-surface/80 via-transparent to-transparent"></div>
+                    <div class="absolute inset-0 flex items-center justify-center">
+                        <div class="w-12 h-12 bg-white/20 backdrop-blur-md rounded-full flex items-center justify-center border-2 border-white/40">
+                            <i class="fa-solid fa-play text-white ml-0.5"></i>
+                        </div>
+                    </div>
+                    <div class="absolute bottom-3 right-3 bg-black/70 backdrop-blur-sm px-2 py-0.5 rounded text-xs text-white font-medium">
+                        21:05
+                    </div>
+                </div>
+                <div class="p-4">
+                    <div class="flex items-center gap-2 mb-2">
+                        <span class="px-2 py-1 bg-yellow-500/20 border border-yellow-500/30 rounded text-[10px] font-semibold text-yellow-400 uppercase tracking-wider">Intermediate</span>
+                        <span class="text-xs text-gray-500">Motion Graphics</span>
+                    </div>
+                    <h3 class="text-base font-bold text-white mb-2">Particle Systems Deep Dive</h3>
+                    <p class="text-sm text-gray-400 mb-3">Create stunning particle effects and simulations.</p>
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center gap-3 text-xs text-gray-500">
+                            <span><i class="fa-regular fa-eye mr-1"></i>41.2K</span>
+                            <span><i class="fa-regular fa-clock mr-1"></i>1 week ago</span>
+                        </div>
+                        <button class="w-8 h-8 rounded-full bg-dark-elevated hover:bg-brand-purple/20 hover:text-brand-purple transition-colors flex items-center justify-center">
+                            <i class="fa-regular fa-bookmark text-sm"></i>
+                        </button>
+                    </div>
+                </div>
+            </article>
+
+        </section>
+
+    </main>
+
+    <footer id="footer" class="fixed bottom-0 left-0 right-0 bg-dark-surface/95 backdrop-blur-md border-t border-dark-border z-50">
+        <nav class="flex items-center justify-around py-3 px-2">
+            <button class="flex flex-col items-center gap-1.5 py-1 px-4 text-brand-purple">
+                <i class="fa-solid fa-graduation-cap text-xl"></i>
+                <span class="text-[10px] font-medium">Tutorials</span>
+            </button>
+            <button class="flex flex-col items-center gap-1.5 py-1 px-4 text-gray-400 hover:text-white transition-colors">
+                <i class="fa-solid fa-compass text-xl"></i>
+                <span class="text-[10px] font-medium">Discover</span>
+            </button>
+            <button class="flex flex-col items-center gap-1.5 py-1 px-4 text-gray-400 hover:text-white transition-colors">
+                <i class="fa-solid fa-gear text-xl"></i>
+                <span class="text-[10px] font-medium">Settings</span>
+            </button>
+        </nav>
+    </footer>
+
+    <script>
+        window.addEventListener('load', function() {
+            const dropdownBtn = document.getElementById('software-dropdown-btn');
+            const dropdownMenu = document.getElementById('software-dropdown-menu');
+            const dropdownIcon = document.getElementById('dropdown-icon');
+            const selectedSoftware = document.getElementById('selected-software');
+            const softwareOptions = document.querySelectorAll('.software-option');
+
+            const sortDropdownBtn = document.getElementById('sort-dropdown-btn');
+            const sortDropdownMenu = document.getElementById('sort-dropdown-menu');
+            const sortIcon = document.getElementById('sort-icon');
+            const selectedSort = document.getElementById('selected-sort');
+            const sortOptions = document.querySelectorAll('.sort-option');
+
+            const levelFilterBtns = document.querySelectorAll('.filter-level-btn');
+
+            dropdownBtn.addEventListener('click', function(e) {
+                e.stopPropagation();
+                sortDropdownMenu.classList.remove('active');
+                sortIcon.style.transform = 'rotate(0deg)';
+                dropdownMenu.classList.toggle('active');
+                dropdownIcon.style.transform = dropdownMenu.classList.contains('active') ? 'rotate(180deg)' : 'rotate(0deg)';
+            });
+
+            softwareOptions.forEach(option => {
+                option.addEventListener('click', function() {
+                    const software = this.getAttribute('data-software');
+                    selectedSoftware.textContent = software;
+                    dropdownMenu.classList.remove('active');
+                    dropdownIcon.style.transform = 'rotate(0deg)';
+                });
+            });
+
+            sortDropdownBtn.addEventListener('click', function(e) {
+                e.stopPropagation();
+                dropdownMenu.classList.remove('active');
+                dropdownIcon.style.transform = 'rotate(0deg)';
+                sortDropdownMenu.classList.toggle('active');
+                sortIcon.style.transform = sortDropdownMenu.classList.contains('active') ? 'rotate(180deg)' : 'rotate(0deg)';
+            });
+
+            sortOptions.forEach(option => {
+                option.addEventListener('click', function() {
+                    const sortType = this.getAttribute('data-sort');
+                    const sortLabels = {
+                        'newest': 'Newest First',
+                        'oldest': 'Oldest First',
+                        'longest': 'Longest Duration',
+                        'shortest': 'Shortest Duration',
+                        'level': 'By Level',
+                        'popular': 'Most Popular'
+                    };
+                    selectedSort.textContent = sortLabels[sortType];
+                    sortDropdownMenu.classList.remove('active');
+                    sortIcon.style.transform = 'rotate(0deg)';
+                });
+            });
+
+            levelFilterBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    levelFilterBtns.forEach(b => {
+                        b.classList.remove('active', 'bg-brand-purple', 'text-white');
+                        b.classList.add('bg-dark-surface', 'border', 'border-dark-border');
+                    });
+                    this.classList.add('active', 'bg-brand-purple', 'text-white');
+                    this.classList.remove('bg-dark-surface', 'border', 'border-dark-border');
+                });
+            });
+
+            document.addEventListener('click', function(e) {
+                if (!dropdownBtn.contains(e.target) && !dropdownMenu.contains(e.target)) {
+                    dropdownMenu.classList.remove('active');
+                    dropdownIcon.style.transform = 'rotate(0deg)';
+                }
+                if (!sortDropdownBtn.contains(e.target) && !sortDropdownMenu.contains(e.target)) {
+                    sortDropdownMenu.classList.remove('active');
+                    sortIcon.style.transform = 'rotate(0deg)';
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>
